@@ -1,0 +1,1670 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Essência Saúde</title>
+    <link rel="icon" type="image/png" href="public/assets/Logo/icon.png" />
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ... Seu CSS existente aqui ... */
+
+        :root {
+            --principal: #1F4E79;
+            --principal-claro: #E8F1F8;
+            --bege: #F4F7FA;
+            --brand-beige: #F8FAFC;
+
+            --paragrafo-escuro: #1F2933;
+            --paragrafo-claro: #4A5568;
+
+            --white: #FFFFFF;
+
+            --brand-green: #2C7BE5;
+            --brand-green-light: #5FA8F5;
+
+            --gray-headline: #1F2933;
+            --gray-paragraph: #4A5568;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background-color: #f5f5f5;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        img {
+            width: 100%;
+            height: auto;
+        }
+
+        .container {
+            margin-left: 8.125rem;
+            margin-right: 8.125rem;
+        }
+
+        .section {
+            padding: 10rem 0;
+        }
+
+        .position {
+            position: relative;
+        }
+
+        /* Header */
+        header {
+            height: 4.5rem;
+            background-color: var(--principal);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            transition: top 0.3s ease;
+            z-index: 1000;
+        }
+
+        .container.navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            width: 30%;
+            object-fit: contain;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100%;
+            position: relative;
+        }
+
+        nav ul {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+            list-style: none;
+        }
+
+        nav ul li a {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: var(--white);
+            padding-bottom: 1.4rem;
+        }
+
+        nav ul li a:hover {
+            color: var(--bege);
+            border-bottom: 2px solid var(--bege);
+        }
+
+        nav button {
+            color: var(--brand-beige);
+            font-size: 0.875rem;
+            font-weight: 700;
+            padding: 0.625rem 1.5rem;
+            border: 1px solid var(--white);
+            border-radius: 2.5rem;
+            cursor: pointer;
+        }
+
+
+        /* Menu hambúrguer */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 0.3rem;
+            cursor: pointer;
+            z-index: 1001;
+            background: none;
+            border: none;
+            padding: 0.5rem;
+        }
+
+        .menu-toggle span {
+            width: 1.5rem;
+            height: 2px;
+            background-color: var(--white);
+            border-radius: 1px;
+            transition: all 0.3s ease;
+        }
+
+        .menu-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .menu-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .menu-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -6px);
+        }
+
+        /* Welcome Section */
+        #welcome-section {
+            background-color: var(--principal);
+            padding-top: 10rem;
+            padding-bottom: 6rem;
+        }
+
+        .welcome {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .content>p {
+            font-size: 0.875rem;
+            color: var(--white);
+            font-weight: 700;
+        }
+
+        .content>h1 {
+            font-size: 3.25rem;
+            color: var(--white);
+            font-weight: 700;
+            margin-top: 1rem;
+        }
+
+        .content>h2 {
+            font-size: 1.125rem;
+            color: var(--white);
+            font-weight: 400;
+            margin-top: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .button {
+            margin-bottom: 50px;
+            color: var(--white);
+            font-size: 0.875rem;
+            font-weight: 700;
+            padding: 1.0625rem 2rem;
+            border: var(--white) solid 1px;
+            border-radius: 2.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .button-icon {
+            width: 1.25rem;
+            height: 1.25rem;
+        }
+
+        .welcome-img {
+            width: 30%;
+            margin: 0 auto;
+        }
+
+        .data {
+            display: flex;
+            justify-content: space-evenly;
+            background-color: var(--brand-beige);
+            padding: 3.75rem 0rem;
+            border-radius: 0.375rem;
+            width: 100%;
+            position: absolute;
+            padding-top: 0.3rem;
+            bottom: -8.5rem;
+        }
+
+        .data div.patients,
+        .data div.experts,
+        .data div.market {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .data div.patients h2,
+        .data div.experts h2,
+        .data div.market h2 {
+            font-size: 3rem;
+            color: var(--gray-headline);
+            font-weight: 700;
+        }
+
+        .data div.patients p,
+        .data div.experts p,
+        .data div.market p {
+            font-size: 1rem;
+            color: var(--brand-green);
+            font-weight: 400;
+        }
+
+        .data div.separator {
+            width: 1px;
+            background-color: var(--brand-green);
+        }
+
+        /* About Section */
+        #about-section {
+            background-color: var(--brand-beige);
+            padding: 0px;
+            margin-top: 25px;
+        }
+
+        .about {
+            display: flex;
+            align-items: center;
+        }
+
+        .about .about-img {
+            width: 45%;
+            margin-right: 5rem;
+        }
+
+        .about .about-text {
+            max-width: 36rem;
+        }
+
+        .about .about-text p {
+            font-size: 0.875rem;
+            color: var(--brand-green);
+            font-weight: 700;
+            margin-bottom: 0.625rem;
+        }
+
+        .about .about-text h2 {
+            font-size: 2.5rem;
+            color: var(--gray-headline);
+            font-weight: 700;
+        }
+
+        .about .about-text .paragraph {
+            font-size: 1rem;
+            color: var(--gray-paragraph);
+            font-weight: 400;
+            margin-top: 1.5rem;
+        }
+
+        .servicos {
+            margin-left: 8.125rem;
+            margin-right: 8.125rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            padding: 2.5rem;
+        }
+
+        .card {
+            background: #fff;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, .08);
+            text-align: center;
+        }
+
+        .card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        #servicos h2{
+            margin-top: 2.5rem;
+            color: #1F4E79;
+            text-align: center;
+            font-size: 2.5rem;
+        }
+
+        #servicos h4{
+            color: var(--brand-green);
+        }
+
+        /* Contact Section */
+        .contact {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .contact-text h2 {
+            font-size: 2.5rem;
+            color: var(--gray-headline);
+            font-weight: 700;
+            margin-bottom: 2.5rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .address,
+        .email {
+            display: flex;
+            align-items: center;
+            gap: 0.375rem;
+        }
+
+        .address img,
+        .email img {
+            width: 1.5rem;
+            height: 1.5rem;
+        }
+
+        .address p,
+        .email p {
+            font-size: 1rem;
+            color: var(--gray-paragraph);
+            font-weight: 400;
+        }
+
+        .contact-img {
+            width: 45%;
+            margin-left: 9rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--brand-green);
+            padding: 5rem 0;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-text img {
+            width: 16rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-text p:nth-child(2) {
+            margin-bottom: 1rem;
+        }
+
+        .footer-text p {
+            font-size: 0.875rem;
+            color: var(--white);
+            font-weight: 400;
+        }
+
+        .social {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .social img {
+            width: 1.5rem;
+            height: 1.5rem;
+        }
+
+        /* Funcionarios Section */
+        .funcionarios {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .funcionarios>.funcionarios {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .funcionarios>.funcionarios h1 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .divider {
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(to right, #10b981, #3b82f6);
+            margin: 0 auto 20px;
+        }
+
+        .description {
+            max-width: 800px;
+            margin: 0 auto;
+            color: #666;
+            font-size: 1.1rem;
+            text-align: justify;
+        }
+
+        .content-1 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        /* Form Section */
+        .form-section {
+            height: 95%;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            padding: 12px;
+            border: 2px solid #e5e5e5;
+            border-radius: 25px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group textarea {
+            border-radius: 15px;
+            resize: vertical;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #3b82f6;
+        }
+
+        .submit-btn {
+            background: var(--principal);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Space Section */
+        .space-section {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .space-section h2 {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #333;
+        }
+
+        /* Gallery */
+        .gallery-container {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .gallery {
+            position: relative;
+            height: 300px;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.8);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 1);
+        }
+
+        .prev-btn {
+            left: 15px;
+        }
+
+        .next-btn {
+            right: 15px;
+        }
+
+        .indicators {
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+        }
+
+        .indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .indicator.active {
+            background: white;
+        }
+
+        /* Contact Info */
+        .contact-info {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .icon {
+            font-size: 1.2rem;
+            margin-top: 3px;
+        }
+
+        .info-text p {
+            margin: 0;
+            line-height: 1.4;
+        }
+
+        .info-text strong {
+            color: #333;
+        }
+
+        .info-text a {
+            color: #10b981;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .info-text a:hover {
+            color: #059669;
+        }
+
+        .whatsapp-btn {
+            background: var(--principal);
+            color: white;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .whatsapp-btn:hover {
+            background: #ac977c;
+            transform: translateY(-2px);
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #333;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 5px;
+            transform: translateX(400px);
+            transition: transform 0.3s;
+            z-index: 1000;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        .toast.success {
+            background: #10b981;
+        }
+
+        .toast.error {
+            background: #ef4444;
+        }
+
+        /* Marcas Section */
+        .corpo-categorias {
+            max-width: 1080px;
+            margin: auto;
+            padding-left: 25px;
+            padding-right: 25px;
+        }
+
+        .linha {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            justify-content: space-around;
+        }
+
+        .marcas {
+            margin: auto;
+        }
+
+        .col-5 {
+            width: 160px;
+        }
+
+        .col-5 img {
+            max-width: 70px;
+            cursor: pointer;
+        }
+
+        /* RESPONSIVIDADE */
+
+        /* Tablet - 1024px */
+        @media (max-width: 1024px) {
+            .container {
+                margin-left: 2rem;
+                margin-right: 2rem;
+            }
+
+            .about {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .about .about-img {
+                width: 80%;
+                margin: 0 auto 2rem;
+            }
+
+            .contact {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .contact-img {
+                width: 80%;
+                margin: 2rem auto 0;
+            }
+
+            .data {
+                flex-direction: column;
+                gap: 2rem;
+                padding: 2rem;
+                position: static;
+                border-radius: 0;
+            }
+
+            .data div.separator {
+                display: none;
+            }
+
+            footer .footer-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 2rem;
+            }
+
+            .content-1 {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .col-5 {
+                width: 120px;
+            }
+        }
+
+        /* Mobile - 768px */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: flex;
+            }
+
+            nav ul.nav-links {
+                position: absolute;
+                top: 4.5rem;
+                right: 0;
+                background: var(--principal);
+                width: 100%;
+                flex-direction: column;
+                align-items: center;
+                gap: 1.5rem;
+                padding: 2rem 0;
+                display: none;
+                transition: all 0.3s ease-in-out;
+                z-index: 999;
+                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            }
+
+            nav ul.nav-links.show {
+                display: flex;
+            }
+
+            nav ul li a {
+                font-size: 1.25rem;
+                padding-bottom: 0;
+                border-bottom: none;
+            }
+
+            nav ul li a:hover {
+                border-bottom: none;
+                color: var(--bege);
+            }
+
+            nav button {
+                margin-top: 1rem;
+            }
+
+            .navbar {
+                position: relative;
+            }
+
+            .welcome {
+                flex-direction: column;
+                text-align: center;
+                gap: 2rem;
+            }
+
+            .welcome-img {
+                width: 80%;
+            }
+
+            .about .about-text h2,
+            .contact-text h2 {
+                font-size: 2rem;
+            }
+
+            .content>h1 {
+                font-size: 2.5rem;
+            }
+
+            .funcionarios>.funcionarios h1 {
+                font-size: 2rem;
+            }
+
+            .description {
+                text-align: left;
+                font-size: 1rem;
+            }
+
+            .form-section,
+            .contact-info {
+                padding: 20px;
+            }
+
+            .gallery {
+                height: 250px;
+            }
+
+            .linha {
+                justify-content: center;
+                gap: 1rem;
+            }
+
+            .col-5 {
+                width: 100px;
+                margin-bottom: 1rem;
+            }
+
+            footer iframe {
+                width: 100%;
+                max-width: 350px;
+                height: 200px;
+            }
+        }
+
+        /* Mobile Small - 480px */
+        @media (max-width: 480px) {
+            .container {
+                margin-left: 1rem;
+                margin-right: 1rem;
+            }
+
+            .funcionarios {
+                padding: 15px;
+            }
+
+            .content>h1 {
+                font-size: 2rem;
+            }
+
+            .content>h2 {
+                font-size: 1rem;
+            }
+
+            .button {
+                flex-direction: column;
+                padding: 0.75rem 1.5rem;
+                font-size: 0.8rem;
+            }
+
+            .funcionarios>.funcionarios h1 {
+                font-size: 1.8rem;
+            }
+
+            .nav-btn {
+                width: 35px;
+                height: 35px;
+                font-size: 1.2rem;
+            }
+
+            .prev-btn {
+                left: 10px;
+            }
+
+            .next-btn {
+                right: 10px;
+            }
+
+            .footer-text img {
+                width: 12rem;
+            }
+
+            .form-section,
+            .contact-info {
+                padding: 15px;
+            }
+
+            .col-5 {
+                width: 80px;
+            }
+
+            .data div.patients h2,
+            .data div.experts h2,
+            .data div.market h2 {
+                font-size: 2rem;
+            }
+
+            .about .about-text h2,
+            .contact-text h2 {
+                font-size: 1.5rem;
+            }
+
+            footer iframe {
+                width: 100%;
+                max-width: 300px;
+                height: 180px;
+            }
+
+            .social {
+                gap: 1rem;
+            }
+
+            .social img {
+                width: 1.2rem;
+                height: 1.2rem;
+            }
+        }
+
+        /* Extra Small - 360px */
+        @media (max-width: 360px) {
+            .container {
+                margin-left: 0.5rem;
+                margin-right: 0.5rem;
+            }
+
+            .funcionarios {
+                padding: 10px;
+            }
+
+            .content>h1 {
+                font-size: 1.8rem;
+            }
+
+            .funcionarios>.funcionarios h1 {
+                font-size: 1.5rem;
+            }
+
+            .form-section,
+            .contact-info {
+                padding: 10px;
+            }
+
+            .col-5 {
+                width: 70px;
+            }
+
+            .linha {
+                gap: 0.5rem;
+            }
+        }
+
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            max-width: 1000px;
+            margin: auto;
+            overflow: hidden;
+            background-color: #f9f9f9;
+            padding: 20px 0;
+        }
+
+        .carousel-track-container {
+            overflow: hidden;
+        }
+
+        .carousel-track {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .carousel-slide {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            min-width: 100%;
+        }
+
+        .carousel-slide img {
+            width: 120px;
+            height: auto;
+            object-fit: contain;
+            padding: 10px;
+        }
+
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: #fff;
+            border: none;
+            font-size: 30px;
+            cursor: pointer;
+            padding: 5px 10px;
+            z-index: 1;
+        }
+
+        .carousel-btn.prev {
+            left: 0;
+        }
+
+        .carousel-btn.next {
+            right: 0;
+        }
+
+        .snow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .snow span {
+            position: absolute;
+            top: -10px;
+            width: 5px;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 50%;
+            animation: fall linear infinite;
+        }
+
+        /* Variação dos flocos */
+        .snow span:nth-child(1) {
+            left: 5%;
+            animation-duration: 12s;
+            animation-delay: 0s;
+        }
+
+        .snow span:nth-child(2) {
+            left: 10%;
+            animation-duration: 10s;
+            animation-delay: 2s;
+        }
+
+        .snow span:nth-child(3) {
+            left: 20%;
+            animation-duration: 14s;
+            animation-delay: 4s;
+        }
+
+        .snow span:nth-child(4) {
+            left: 30%;
+            animation-duration: 11s;
+            animation-delay: 1s;
+        }
+
+        .snow span:nth-child(5) {
+            left: 40%;
+            animation-duration: 13s;
+            animation-delay: 3s;
+        }
+
+        .snow span:nth-child(6) {
+            left: 50%;
+            animation-duration: 9s;
+            animation-delay: 0s;
+        }
+
+        .snow span:nth-child(7) {
+            left: 60%;
+            animation-duration: 15s;
+            animation-delay: 5s;
+        }
+
+        .snow span:nth-child(8) {
+            left: 70%;
+            animation-duration: 12s;
+            animation-delay: 2s;
+        }
+
+        .snow span:nth-child(9) {
+            left: 80%;
+            animation-duration: 10s;
+            animation-delay: 4s;
+        }
+
+        .snow span:nth-child(10) {
+            left: 90%;
+            animation-duration: 14s;
+            animation-delay: 1s;
+        }
+
+        .snow span:nth-child(11) {
+            left: 15%;
+            animation-duration: 13s;
+            animation-delay: 6s;
+        }
+
+        .snow span:nth-child(12) {
+            left: 25%;
+            animation-duration: 11s;
+            animation-delay: 3s;
+        }
+
+        .snow span:nth-child(13) {
+            left: 55%;
+            animation-duration: 9s;
+            animation-delay: 5s;
+        }
+
+        .snow span:nth-child(14) {
+            left: 75%;
+            animation-duration: 12s;
+            animation-delay: 1s;
+        }
+
+        .snow span:nth-child(15) {
+            left: 85%;
+            animation-duration: 10s;
+            animation-delay: 2s;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(0);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(110vh);
+                opacity: 0;
+            }
+        }
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+
+
+    <header>
+        <div class="container navbar">
+            <img class="logo" src="public/assets/Logo/HS.png" alt="Logo" />
+
+            <!-- Botão do menu hamburguer -->
+            <div class="menu-toggle" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <!-- Navegação principal -->
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#welcome-section">Início</a></li>
+                    <li><a href="#about-section">Sobre</a></li>
+                    <li><a href="#contact-section">Contato</a></li>
+                    <li><a href="https://wa.me/5561998710882?text=Olá%2C%20vim%20através%20do%20site%20e%20gostaria%20de%20agendar%20uma%20visita."
+                            target="_blank">
+                            <button>Agendar atendimento</button>
+                        </a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+
+    <main>
+        <section id="welcome-section">
+            <div class="container position">
+                <div class="welcome">
+                    <div class="content">
+                        <p>❄️ Conforto térmico para sua casa e empresa</p>
+                        <h1>Climatização de Excelência</h1>
+                        <h2>Somos uma empresa especializada em Refrigeração e Climatização, oferecendo
+                            <br>soluções completas para sistemas residenciais, comerciais e industriais.
+                            <br>Atuamos desde o planejamento e dimensionamento dos sistemas, passando por
+                            <br>consultoria técnica, elaboração de laudos e projetos, até a instalação, manutenção
+                            <br>e modernização de equipamentos.
+
+                        </h2>
+                        <a
+                            href="https://wa.me/5561992697580?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20consulta%20com%20a%20cl%C3%ADnica%20Ess%C3%AAncia%20Sa%C3%BAde.">
+                            <button class="button">
+                                <img class="button-icon" src="public/assets/whatsapp.svg" alt="Imagem whatsapp">
+                                AGENDE SEU ATENDIMENTO
+                            </button>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div class="data">
+                    <div class="patients">
+                        <h2>+400</h2>
+                        <p>Clientes atendidos</p>
+                    </div>
+
+                    <div class="separator"></div>
+
+                    <div class="experts">
+                        <h2>Tecnologia</h2>
+                        <p>moderna e atual</p>
+                    </div>
+
+                    <div class="separator"></div>
+
+                    <div class="market">
+                        <h2>+16</h2>
+                        <p>Anos no mercado</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+        <section id="about-section" class="section">
+            <div class="container about">
+                <img class="about-img" src="public/assets/Logo/Logo parede.png" alt="Imagem de pacientes">
+                <div class="about-text">
+                    <p></p>
+                    <h2 style="color: #1F4E79;">SOBRE NÓS</h2>
+                    <p class="paragraph" style="text-align: justify; text-justify: inter-word;">
+                        A TopClima Ar-Condicionado foi criada pensando em você.
+                        <br> <br>
+                        Somos uma empresa especializada em soluções em ar-condicionado,
+                        com foco no conforto térmico, na qualidade do ar e na eficiência energética,
+                        por meio de serviços de instalação, manutenção e assistência técnica.
+                        <br> <br>
+                        Aqui, entendemos que cada ambiente possui suas próprias necessidades.
+                        Por isso, oferecemos um atendimento personalizado, com responsabilidade,
+                        transparência e compromisso com a excelência. Nossa equipe é formada por
+                        profissionais qualificados e experientes, preparados para indicar as melhores
+                        soluções e garantir um serviço seguro, eficiente e de alta qualidade para
+                        residências, empresas e comércios.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="servicos">
+            <h2>Nossos Serviços</h2>
+            <div class="servicos">
+                <div class="card">
+                    <img src="public/assets/serviços/instalação.jpg">
+                    <h4>Instalação de <br>ar-condicionado</h4>
+                    <p>Execução de serviços de instalação de sistemas de climatização residencial, comercial e industriaL.</p>
+                </div>
+                <div class="card">
+                    <img src="public/assets/serviços/manutenção.jpg">
+                    <h4>Manutenção Preventiva<br> e Corretiva</h4>
+                    <p>Realização de manutenções programadas e corretivas em sistemas de refrigeração, prevenindo falhas, aumentando a vida útil dos equipamentos e reduzindo custos operacionais.</p>
+                </div>
+                <div class="card">
+                    <img src="public/assets/serviços/comercial e casual.jpg">
+                    <h4>Refrigeração Comercial <br> e Industrial</h4>
+                    <p>Implantação e adequação de sistemas de refrigeração para  freezers, balcões refrigerados e ambientes industriais, com foco em eficiência energética e conformidade técnica.</p>
+                </div>
+                <div class="card">
+                    <img src="public/assets/serviços/recarga de gas.jpg">
+                    <h4>Recarga de Gás</h4>
+                    <p>Serviço de recarga de gás em sistemas de refrigeração e climatização, garantindo o funcionamento adequado, eficiência energética e segurança do equipamento.</p>
+                </div>
+                <div class="card">
+                    <img src="public/assets/serviços/retirada.avif">
+                    <h4>Desinstalação e Retirada <br> de Equipamentos</h4>
+                    <p>Realização da desinstalação e retirada de sistemas de ar-condicionado e refrigeração, com procedimento técnico seguro e adequado às normas ambientais.</p>
+                </div>
+                <div class="card">
+                    <img src="public/assets/serviços/compressor.jpg">
+                    <h4>Correção de Falhas<br> Mecânicas</h4>
+                    <p>Diagnóstico e reparo de falhas mecânicas em sistemas de refrigeração, assegurando o desempenho correto, a durabilidade dos componentes e a continuidade da operação.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact-section" class="section">
+            <div class="container contact">
+                <div class="contact-text">
+                    <h2>Entre em contato com <br /> a gente!</h2>
+                    <div class="contact-info">
+                        <div class="address">
+                            <img class="icon" src="public/assets/icons/whatsapp.svg" alt="Icone WhatsApp">
+                            <p>(61) 99871-0882</p>
+                        </div>
+                        <div class="email">
+                            <img class="icon" src="public/assets/icons/envelope.svg" alt="Icone de email">
+                            <p>topclima@gmail.com</p>
+                        </div>
+                        <div class="email">
+                            <img class="icon" src="public/assets/icons/instagram.svg">
+                            <a href="https://www.instagram.com/top_clima_arcondicionado/">
+                                <p>Top Clima Ar-Condicionado</p>
+                            </a>
+                        </div>
+                    </div>
+                    <a
+                        href="https://wa.me/5561992697580?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20consulta%20com%20a%20cl%C3%ADnica%20Ess%C3%AAncia%20Sa%C3%BAde.">
+                        <button class="button">
+                            <img class="button-icon" src="public/assets/icons/whatsapp.svg" alt="Imagem whatsapp">
+                            AGENDE SUA CONSULTA
+                        </button>
+                    </a>
+                </div>
+                <img class="contact-img" src="public/assets/Img-site/Segunda.png" alt="Imagem de contato">
+            </div>
+
+            <div class="contact-container">
+
+                <div class="funcionarios">
+                    <!-- Header -->
+
+                    <div class="content-1">
+                        <!-- Formulário de Contato -->
+                        <div class="form-section">
+                            <form id="contactForm" class="contact-form">
+                                <div class="form-group">
+                                    <label for="name">Nome:</label>
+                                    <input type="text" id="name" name="name" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="email">E-mail:</label>
+                                    <input type="email" id="email" name="email" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="phone">Telefone:</label>
+                                    <input type="tel" id="phone" name="phone">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="message">Mensagem:</label>
+                                    <textarea id="message" name="message" rows="5" required></textarea>
+                                </div>
+
+                                <button type="submit" class="submit-btn">ENVIAR</button>
+                            </form>
+                        </div>
+
+                        <!-- Conheça Nosso Espaço -->
+                        <div class="space-section">
+                            <h2 style="color: var(--principal);">Alguns de nossos serviços:</h2>
+
+                            <!-- Galeria de Imagens -->
+                            <div class="gallery-container">
+                                <div class="gallery">
+                                    <img id="currentImage"
+                                        src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=600&h=400&fit=crop"
+                                        alt="Espaço da clínica">
+
+                                    <button class="nav-btn prev-btn" onclick="prevImage()">&#8249;</button>
+                                    <button class="nav-btn next-btn" onclick="nextImage()">&#8250;</button>
+
+                                    <div class="indicators">
+                                        <span class="indicator active" onclick="goToImage(0)"></span>
+                                        <span class="indicator" onclick="goToImage(1)"></span>
+                                        <span class="indicator" onclick="goToImage(2)"></span>
+                                        <span class="indicator" onclick="goToImage(3)"></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Informações de Contato -->
+                            <div class="contact-info">
+                                <div class="info-item">
+                                    <div class="icon">📍</div>
+                                    <div class="info-text">
+                                        <p><strong>Essência Saúde Clínica Psicologica</strong></p>
+                                        <p>SCS Q. 1, Brasília - DF, 70395-900 Ed. Antonio Venâncio Da Silva - salas 1113
+                                            -
+                                            1114</p>
+                                    </div>
+                                </div>
+
+                                <div class="info-item">
+                                    <div class="icon">📞</div>
+                                    <div class="info-text">
+                                        <a href="https://wa.me/5561992697580?text=Bom dia%20gostaria%20de%20fazer%20parte%20da%20equipe%20da%20cl%C3%ADnica%20Ess%C3%AAncia%20Sa%C3%BAde."
+                                            target="_blank">(61) 9 9269-7580</a>
+                                    </div>
+                                </div>
+
+                                <button class="whatsapp-btn" onclick="openWhatsApp()">
+                                    💬 Contate-nos
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <div class="carousel-container">
+            <button class="carousel-btn prev">&#10094;</button>
+            <div class="carousel-track-container">
+                <ul class="carousel-track">
+                    <!-- Slide 1 -->
+                    <li class="carousel-slide">
+                        <img src="public/assets/Marcas/Dako.png" alt="Logo 1">
+                        <img src="public/assets/Marcas/Electrolux.png" alt="Logo 2">
+                        <img src="public/assets/Marcas/elgin.png" alt="Logo 3">
+                        <img src="public/assets/Marcas/Fujitsu.png" alt="Logo 4">
+                        <img src="public/assets/Marcas/komeco.png" alt="Logo 5">
+                    </li>
+
+                    <li class="carousel-slide">
+                        <img src="public/assets/Marcas/LG.png" alt="Logo 6">
+                        <img src="public/assets/Marcas/midea.png" alt="Logo 7">
+                        <img src="public/assets/Marcas/Samsung.png" alt="Logo 8">
+                        <img src="public/assets/Marcas/carrier.png" alt="Logo 9">
+                        <img src="public/assets/Marcas/toshiba.png" alt="Logo 10">
+                    </li>
+
+                </ul>
+            </div>
+            <button class="carousel-btn next">&#10095;</button>
+        </div>
+
+
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-text">
+                <img src="public/assets/Logotipo Essência Saúde.svg.png" alt="" srcset="">
+                <p>&copy;2025 - ESSENCIA SAÚDE.</p>
+                <p>Todos os direitos reservados.</p>
+            </div>
+
+            <div>
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3839.103194461062!2d-47.89058552875571!3d-15.798511789532396!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x935a3b89f230d969%3A0xd12cddc6053c825e!2sEd.%20Antonio%20Ven%C3%A2ncio%20Da%20Silva!5e0!3m2!1spt-BR!2sbr!4v1750009430774!5m2!1spt-BR!2sbr"
+                    width="400" height="250" style="border:0;" allowfullscreen="" loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+
+            <div class="social">
+                <a href="https://www.instagram.com/essenciasaudeintegrada1/" target="_blank">
+                    <img src="public/assets/instagram.svg" alt="Icone de instagram">
+                </a>
+                <a href="https://www.facebook.com/?locale=pt_BR" target="_blank">
+                    <img src="public/assets/whatsapp.svg" alt="Icone de facebook">
+                </a>
+                <a href="mailto:essenciasaudepsicologia@gmail.com?subject=Agendamento%20de%20consulta&body=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20consulta%20com%20um%20psic%C3%B3logo%20da%20cl%C3%ADnica%20Ess%C3%AAncia%20Sa%C3%BAde."
+                    target="_blank">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor"
+                        class="bi bi-envelope" viewBox="0 0 16 16" style="color: var(--white);">
+                        <path
+                            d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1zm13 2.383-4.708 2.825L15 11.105zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741M1 11.105l4.708-2.897L1 5.383z" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+
+        let lastScrollTop = 0;
+        const header = document.querySelector("header");
+
+        window.addEventListener("scroll", () => {
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+
+            if (scrollTop > lastScrollTop) {
+                // Rolando para baixo
+                header.style.top = "-100px"; // Esconde
+            } else {
+                // Rolando para cima
+                header.style.top = "0"; // Mostra
+            }
+
+            lastScrollTop = scrollTop <= 0 ? 0 : scrollTop; // Corrige scroll negativo
+        });
+
+        function toggleMenu() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.classList.toggle('show');
+        }
+
+        // Fecha o menu ao rolar a página
+        window.addEventListener('scroll', () => {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.classList.remove('show');
+        });
+    </script>
+
+    <script>
+        const galleryImages = [
+            "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=600&h=400&fit=crop",
+            "https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&h=400&fit=crop",
+            "https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=600&h=400&fit=crop",
+            "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=600&h=400&fit=crop"
+        ];
+
+        let currentImageIndex = 0;
+
+        // Navegação da galeria
+        function nextImage() {
+            currentImageIndex = (currentImageIndex + 1) % galleryImages.length;
+            updateGallery();
+        }
+
+        function prevImage() {
+            currentImageIndex = currentImageIndex === 0 ? galleryImages.length - 1 : currentImageIndex - 1;
+            updateGallery();
+        }
+
+        function goToImage(index) {
+            currentImageIndex = index;
+            updateGallery();
+        }
+
+        function updateGallery() {
+            const currentImage = document.getElementById('currentImage');
+            const indicators = document.querySelectorAll('.indicator');
+
+            currentImage.src = galleryImages[currentImageIndex];
+
+            indicators.forEach((indicator, index) => {
+                if (index === currentImageIndex) {
+                    indicator.classList.add('active');
+                } else {
+                    indicator.classList.remove('active');
+                }
+            });
+        }
+
+        // Formulário de contato
+        document.getElementById('contactForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const formData = new FormData(this);
+            const data = {
+                name: formData.get('name'),
+                email: formData.get('email'),
+                phone: formData.get('phone'),
+                message: formData.get('message')
+            };
+
+            // Validação básica
+            if (!data.name || !data.email || !data.message) {
+                showToast('Por favor, preencha todos os campos obrigatórios.', 'error');
+                return;
+            }
+
+            // Simulação de envio
+            console.log('Dados do formulário:', data);
+
+            showToast('Mensagem enviada! Entraremos em contato em breve.', 'success');
+
+            // Limpar formulário
+            this.reset();
+        });
+
+        // WhatsApp
+        function openWhatsApp() {
+            const message = encodeURIComponent("Olá! Gostaria de agendar uma consulta.");
+            window.open(`https://wa.me/5561996660747?text=${message}`, '_blank');
+        }
+
+        // Toast notification
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = `toast ${type} show`;
+
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Inicializar galeria
+        document.addEventListener('DOMContentLoaded', function () {
+            updateGallery();
+
+            // Auto-rotação da galeria (opcional)
+            setInterval(() => {
+                nextImage();
+            }, 5000);
+        });
+
+        // Navegação por teclado na galeria
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'ArrowLeft') {
+                prevImage();
+            } else if (e.key === 'ArrowRight') {
+                nextImage();
+            }
+        });
+    </script>
+
+    <script>
+        const track = document.querySelector('.carousel-track');
+        const slides = Array.from(track.children);
+        const nextButton = document.querySelector('.carousel-btn.next');
+        const prevButton = document.querySelector('.carousel-btn.prev');
+
+        let currentSlideIndex = 0;
+
+        nextButton.addEventListener('click', () => {
+            currentSlideIndex = (currentSlideIndex + 1) % slides.length;
+            updateSlidePosition();
+        });
+
+        prevButton.addEventListener('click', () => {
+            currentSlideIndex = (currentSlideIndex - 1 + slides.length) % slides.length;
+            updateSlidePosition();
+        });
+
+        function updateSlidePosition() {
+            const slideWidth = slides[0].getBoundingClientRect().width;
+            track.style.transform = `translateX(-${slideWidth * currentSlideIndex}px)`;
+        }
+
+    </script>
+
+</body>
+
+</html>
